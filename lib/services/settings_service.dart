@@ -17,16 +17,24 @@ class SettingsService {
   /// Chat models available on the Hugging Face Inference Providers router
   /// (OpenAI-compatible /v1/chat/completions). Verified against HF docs
   /// (huggingface.co/docs/inference-providers, Dec 2026).
+  /// 'gemini-4-hydrogen' is Google's fast Gemini 4 model — it works when the
+  /// base URL below is pointed at Google AI Studio's OpenAI-compatible
+  /// endpoint (https://generativelanguage.googleapis.com/v1beta/openai)
+  /// with a free AI Studio key pasted in Settings.
   static const List<String> chatModels = [
     'meta-llama/Llama-3.1-8B-Instruct',
     'Qwen/Qwen2.5-7B-Instruct',
     'deepseek-ai/DeepSeek-V4.1-Flash',
+    'gemini-4-hydrogen',
   ];
 
   /// Vision-capable chat models (same endpoint, image_url content parts).
+  /// Gemini 4 Hydrogen is multimodal (text/image/video/audio/PDF in),
+  /// so it works here too with the Google base URL + AI Studio key.
   static const List<String> visionModels = [
     'meta-llama/Llama-3.2-11B-Vision-Instruct',
     'Qwen/Qwen2-VL-7B-Instruct',
+    'gemini-4-hydrogen',
   ];
 
   static const String defaultChatModel = 'meta-llama/Llama-3.1-8B-Instruct';
