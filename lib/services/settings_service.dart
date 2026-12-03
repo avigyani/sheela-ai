@@ -3,9 +3,10 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 /// On-device settings for Sheela.
 ///
-/// The Hugging Face token is stored in secure storage (Android Keystore) and
-/// never leaves the phone except as the Authorization header when calling
-/// Hugging Face. Model choice and base URL live in normal preferences.
+/// The provider key (Hugging Face token, or a Google AI Studio key when the
+/// base URL points at Google) is stored in secure storage (Android Keystore)
+/// and never leaves the phone except as the Authorization header when calling
+/// the provider. Model choice and base URL live in normal preferences.
 class SettingsService {
   static const _tokenKey = 'hf_token';
   static const _chatModelKey = 'chat_model';

@@ -94,14 +94,18 @@ class _SettingsScreenState extends State<SettingsScreen> {
         padding: const EdgeInsets.all(16),
         children: [
           const Text(
-            'Hugging Face Token',
+            'API Key',
             style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 6),
           const Text(
-            'huggingface.co → Settings → Access Tokens ನಲ್ಲಿ fine-grained token ಮಾಡಿ, '
-            '"Make calls to Inference Providers" permission ಕೊಡಿ. '
-            'Token ಫೋನ್ ನಲ್ಲೇ (secure storage) ಇರುತ್ತೆ — Hugging Face ಗೆ ಕರೆ ಮಾಡುವಾಗ ಮಾತ್ರ ಹೋಗುತ್ತೆ.',
+            'ಯಾವ provider ಬಳಸುತ್ತೀರೋ ಅದರ key ಇಲ್ಲಿ ಹಾಕಿ:\n'
+            '• Hugging Face — huggingface.co → Settings → Access Tokens ನಲ್ಲಿ fine-grained token ಮಾಡಿ, '
+            '"Make calls to Inference Providers" permission ಕೊಡಿ.\n'
+            '• Google Gemini — aistudio.google.com → API keys ನಲ್ಲಿ key ಮಾಡಿ, '
+            'ಕೆಳಗೆ Base URL ಅನ್ನು https://generativelanguage.googleapis.com/v1beta ಎಂದು ಬದಲಾಯಿಸಿ, '
+            'ಮೇಲೆ gemini-4-hydrogen model ಆರಿಸಿ.\n'
+            'Key ಫೋನ್ ನಲ್ಲೇ (secure storage) ಇರುತ್ತೆ — AI ಗೆ ಕರೆ ಮಾಡುವಾಗ ಮಾತ್ರ ಹೋಗುತ್ತೆ.',
             style: TextStyle(fontSize: 13, color: Colors.black54),
           ),
           const SizedBox(height: 10),
@@ -109,7 +113,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             controller: _tokenController,
             obscureText: true,
             decoration: InputDecoration(
-              hintText: 'hf_xxxxxxxxxxxxxxxx',
+              hintText: 'Key ಇಲ್ಲಿ ಹಾಕಿ',
               border: const OutlineInputBorder(),
               suffixIcon: _tokenSaved
                   ? const Icon(Icons.check_circle, color: Colors.green)
@@ -178,13 +182,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ),
           const Divider(height: 32),
           const Text(
-            'Base URL (OpenAI-compatible endpoint)',
+            'Base URL',
             style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 6),
           const Text(
-            'Default: Hugging Face router. ಬೇರೆ provider ಬಳಸಬೇಕಾದರೆ ಇಲ್ಲಿ ಬದಲಾಯಿಸಿ — '
-            'ಉದಾ: Groq direct (https://api.groq.com/openai/v1).',
+            'Default: Hugging Face router. ಬೇರೆ provider ಬಳಸಬೇಕಾದರೆ ಇಲ್ಲಿ ಬದಲಾಯಿಸಿ —\n'
+            '• Google Gemini (native): https://generativelanguage.googleapis.com/v1beta — '
+            'ಮೇಲೆ gemini-4-hydrogen model ಆರಿಸಿ.\n'
+            '• Groq direct: https://api.groq.com/openai/v1.',
             style: TextStyle(fontSize: 13, color: Colors.black54),
           ),
           const SizedBox(height: 10),
